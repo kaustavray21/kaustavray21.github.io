@@ -1,6 +1,6 @@
 import type { Metric } from './experience'
 
-export type Visual = 'qa' | 'graph' | 'agents' | 'feed' | 'voice' | 'gauge' | 'bridge'
+export type Visual = 'qa' | 'graph' | 'agents' | 'feed' | 'voice' | 'gauge' | 'bridge' | 'disk'
 
 export type Flagship = {
   id: string
@@ -116,17 +116,33 @@ export const flagships: Flagship[] = [
   {
     id: 'padbridge',
     title: 'PadBridge',
-    kicker: 'Systems · Rust',
+    kicker: 'Systems · Python + Kotlin',
     year: '2026',
     summary:
-      'Turns an Android tablet into a real extended display for Ubuntu on GNOME/Wayland over a plain USB data cable, and mirrors the tablet back to the desktop. No DisplayPort Alt Mode required.',
+      'Turns an Android tablet into a wired extended display for Ubuntu on GNOME/Wayland over a plain USB data cable: a GNOME virtual monitor captured via PipeWire, streamed as H.264 and driven by calibrated touch, keyboard and clipboard. It can also mirror the tablet to a TV or PC display, run a second-screen mode and route sound. No DisplayPort Alt Mode required.',
     metrics: [
-      { value: 90, suffix: ' Hz', label: 'target refresh' },
-      { value: '2408×1720', label: 'tablet panel' },
-      { value: 4, label: 'Rust crates' },
+      { value: 3, label: 'display modes' },
+      { value: 'H.264', label: 'PipeWire → tablet stream' },
+      { value: 100, suffix: '+', label: 'commits' },
     ],
-    stack: ['Rust', 'Android', 'Wayland', 'USB'],
+    stack: ['Python', 'Kotlin', 'Android', 'GStreamer', 'PipeWire', 'Wayland', 'ADB'],
     visual: 'bridge',
-    tag: 'Local build · In development',
+    link: { href: 'https://github.com/kaustavray21/pad-bridge', label: 'View on GitHub' },
+  },
+  {
+    id: 'disk-cleaner',
+    title: 'Disk Cleaner',
+    kicker: 'Linux desktop app + AI advisor',
+    year: '2026',
+    summary:
+      'Scans every filesystem on an Ubuntu machine, tells your files apart from software (venvs, node_modules, toolchains, models, caches), finds duplicates and stale apps, and cleans up through a restorable Trash. A daily Gemini review suggests what to delete with reasons, but code enforces every safety rule and the AI never deletes anything.',
+    metrics: [
+      { value: 2.3, suffix: 'M', decimals: 1, label: 'files scanned in ~20 s' },
+      { value: 14, label: 'screens' },
+      { value: 3, prefix: '≤', label: 'Gemini calls per daily review' },
+    ],
+    stack: ['Python', 'GTK', 'WebKit2GTK', 'JavaScript', 'Gemini', 'systemd'],
+    visual: 'disk',
+    link: { href: 'https://github.com/kaustavray21/custom-linux-cleaner', label: 'View on GitHub' },
   },
 ]

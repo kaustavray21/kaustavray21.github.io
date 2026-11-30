@@ -239,15 +239,60 @@ function PadBridge({ on }: P) {
       <rect x={250} y={80} width={124} height={170} rx={10} fill="none" stroke={W} />
       <rect x={258} y={88} width={108} height={154} rx={4} fill="#111" />
       <Label x={312} y={162} size={8} fill={G}>2408×1720</Label>
-      <Label x={312} y={176} size={8} fill={G}>@ 90 HZ</Label>
+      <Label x={312} y={176} size={8} fill={G}>H.264 · TOUCH</Label>
       <path d="M196 192 C 220 192, 226 250, 250 230" fill="none" stroke={G} strokeDasharray="3 4" />
       {loop && [0, 1, 2].map((k) => (
         <motion.rect key={k} width={8} height={5} rx={1.5} fill={W}
           animate={{ x: [192, 246], y: [190, 230], opacity: [0, 1, 0] }}
           transition={{ duration: 1.4, repeat: Infinity, delay: k * 0.45, ease: 'easeInOut' }} />
       ))}
-      <Label x={222} y={272} size={8}>USB DATA</Label>
-      <Label x={200} y={40} size={8} fill={G}>EXTEND  ⇄  MIRROR</Label>
+      <Label x={222} y={272} size={8}>USB · ADB REVERSE</Label>
+      <Label x={200} y={40} size={8} fill={G}>EXTEND  ·  MIRROR  ·  SECOND SCREEN</Label>
+    </svg>
+  )
+}
+
+/* 08 — disk-usage ring by category + AI suggestions moving to a restorable Trash */
+function DiskRing({ on }: P) {
+  const loop = useLoop(on)
+  const segs: [number, string][] = [[30, 'SYSTEM'], [22, 'VENVS'], [16, 'MODELS'], [12, 'CACHES'], [20, 'YOUR FILES']]
+  const C = 2 * Math.PI * 64
+  let acc = 0
+  return (
+    <svg viewBox="0 0 400 300" className="vis">
+      <g transform="rotate(-90 130 150)">
+        {segs.map(([v], i) => {
+          const len = (v / 100) * C - 3
+          const off = -(acc / 100) * C
+          acc += v
+          return (
+            <motion.circle key={i} cx={130} cy={150} r={64} fill="none" stroke={i % 2 ? G : W} strokeWidth={22}
+              strokeOpacity={i === 4 ? 0.35 : 1}
+              strokeDasharray={`${len} ${C}`} strokeDashoffset={off}
+              initial={{ opacity: 0 }} animate={on ? { opacity: 1 } : {}} transition={{ delay: 0.15 + i * 0.12 }} />
+          )
+        })}
+      </g>
+      <Label x={130} y={148} size={20}>2.3M</Label>
+      <Label x={130} y={164} size={7.5} fill={G}>FILES · ~20 S</Label>
+      <Label x={250} y={62} anchor="start" size={7} fill={G}>AI ADVISOR (SAMPLE)</Label>
+      {['node_modules · 1.2 GB', 'stale venv · 840 MB', 'duplicate .mp4 · 610 MB'].map((t, i) => (
+        <motion.g key={t} initial={{ opacity: 0, x: 12 }} animate={on ? { opacity: 1, x: 0 } : {}} transition={{ delay: 0.5 + i * 0.15 }}>
+          <rect x={250} y={74 + i * 34} width={132} height={24} rx={12} fill="#141414" stroke={G} strokeOpacity=".6" />
+          <rect x={260} y={82 + i * 34} width={8} height={8} rx={2} fill="none" stroke={W} />
+          <Label x={276} y={89 + i * 34} anchor="start" size={7.5}>{t}</Label>
+        </motion.g>
+      ))}
+      <path d="M316 178 V206" stroke={G} strokeDasharray="3 4" />
+      {loop && [0, 1].map((k) => (
+        <motion.rect key={k} x={312} width={8} height={5} rx={1.5} fill={W}
+          animate={{ y: [176, 206], opacity: [0, 1, 0] }}
+          transition={{ duration: 1.2, repeat: Infinity, delay: k * 0.6, ease: 'easeInOut' }} />
+      ))}
+      <rect x={290} y={212} width={52} height={36} rx={4} fill="none" stroke={W} />
+      <path d="M284 212 H348 M306 212 V206 H326 V212" fill="none" stroke={W} />
+      <Label x={316} y={234} size={7}>TRASH</Label>
+      <Label x={316} y={268} size={7.5} fill={G}>RESTORABLE</Label>
     </svg>
   )
 }
@@ -260,4 +305,5 @@ export const VISUALS: Record<Visual, (p: P) => React.ReactElement> = {
   voice: VoiceRing,
   gauge: ScoreGauge,
   bridge: PadBridge,
+  disk: DiskRing,
 }

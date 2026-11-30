@@ -76,7 +76,8 @@ Only public repos you own get GitHub / Live links.
 | 04 | **LinkedIn AI Automation Platform** | ✅ GitHub | FastAPI, Gemini, fal.ai, OAuth 2.0, APScheduler, MySQL | Phone mock with a feed at a different scroll speed; 45 min → <60 s, 99.8% dispatch |
 | 05 | **AI Interview Agent**: real-time voice | ✅ GitHub | FastAPI, WebSockets, Whisper, GPT-4, TTS, Go SFU/WebRTC | Live waveform plus a Mic→STT→LLM→TTS ring |
 | 06 | **AI Faculty Evaluation** | none (work) | Django, Gemini, Redis, ffmpeg, Vimeo | Score gauge counting to /100 plus timestamp chips |
-| 07 | **PadBridge**: tablet as Ubuntu display | none (local) | Rust (4 crates), Android, USB | Laptop + tablet outline with a pulsing USB data line |
+| 07 | **PadBridge**: tablet as Ubuntu display (extend · mirror · second screen) | GitHub (pad-bridge, public since 2026-11) | Python host + Kotlin Android, GStreamer/PipeWire, ADB over USB | Laptop + tablet outline with a pulsing USB data line |
+| 08 | **Disk Cleaner**: Linux disk scanner + Gemini advisor | GitHub (custom-linux-cleaner) | Python, GTK/WebKit2GTK, JS, Gemini | Usage ring + AI suggestion chips dropping into Trash |
 
 ### Tier 2: Featured (filterable bento grid)
 | Project | Link | Category |
@@ -127,7 +128,7 @@ GitHub Actions → Pages. Optional (Phase 5): `@react-three/fiber` depth layer.
 [2] BAR           black   EST 2021 · SCROLL DOWN · BUILT IN BENGALURU
 [3] STATEMENT     black   word-by-word grey→white fill
 [4] EXPERIENCE    black   Intellipaat timeline; each bullet's metric counts up; sticky left column
-[5] FLAGSHIP      black   7 sticky stacked cards (scale 0.92 as the next slides over), per-project SVG visual at 0.8×/1.15× parallax
+[5] FLAGSHIP      black   8 sticky stacked cards (scale 0.92 as the next slides over), per-project SVG visual at 0.8×/1.15× parallax
 [6] GRID          #111    bento grid + filter tabs (AI · Automation · Full-stack · Mobile · Hackathon)
 [7] LIVE STRIP    paper   vertical scroll → horizontal translate of browser-frame cards
 [8] IMPACT PANEL  black   the "Trusted by" panel: 4×2 tech-avatar pop grid, "1,985+" counter, CKAD/AWS laurel card, portrait card (sketch crop)

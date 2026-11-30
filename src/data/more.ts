@@ -26,6 +26,9 @@ export const featured: Featured[] = [
   { title: 'InCuiseNix 2.0', category: 'AI', link: gh('InCuiseNix-2.0'),
     blurb: 'RAG learning backend on Django REST with LangChain, plus a fully local variant on Ollama + FAISS.',
     stack: ['Django REST', 'LangChain', 'Gemini', 'Ollama', 'FAISS'] },
+  { title: 'Gen AI Sample Projects', category: 'AI', link: gh('gen-ai-sample-projects'),
+    blurb: 'Small Gemini apps: a prompt-quality rewriter and a role-controlled learning assistant, each with a beginner guide.',
+    stack: ['Python', 'Gemini', 'Prompt engineering'] },
   { title: 'IST Lecture QA', category: 'Automation', size: 'wide', tag: 'Private · Internal tool',
     blurb: 'Audits recorded web-dev lectures end to end: ffmpeg defect and silence checks, Gemini transcription and slide OCR, semantic QA written back to Sheets.',
     stack: ['Python', 'Gemini 2.5 Flash', 'ffmpeg', 'OCR', 'Google Sheets'] },
@@ -44,7 +47,7 @@ export const featured: Featured[] = [
   { title: 'EDA AI Agent', category: 'AI', tag: 'Local build',
     blurb: 'Drop in any CSV: the agent profiles quality, cleans dirty rows, charts it and writes an executive report.',
     stack: ['LangChain', 'Gemini', 'Jupyter', 'R'] },
-  { title: 'Nigrani', category: 'Mobile', tag: 'Collaboration',
+  { title: 'Nigrani', category: 'Mobile', size: 'wide', tag: 'Collaboration',
     blurb: 'Android monitor that flags risky apps the moment they are installed and reports to a backend.',
     stack: ['Kotlin', 'Android', 'Firebase'] },
 ]
