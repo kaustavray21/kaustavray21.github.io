@@ -36,11 +36,16 @@
 /* ---------- flagship sticky stack ---------- */
 .fs { padding: calc(150 * var(--u)) 0 calc(120 * var(--u)); background: #000; border-top: 1px solid var(--hair); }
 .fs-list { padding: 0 calc(57 * var(--u)); }
-.fs-slot { position: sticky; top: 0; height: 100vh; min-height: calc(680 * var(--u)); }
+.fs-list { --fs-h: min(calc(640 * var(--u)), calc(100vh - calc(140 * var(--u)))); }
+/* Center every card in the viewport; covered cards lift (FlagshipStack) so their edges peek above. */
+.fs-slot {
+  position: sticky; top: 0; height: 100vh; min-height: calc(680 * var(--u));
+  padding-top: max(calc(8 * var(--u)), calc((100vh - max(var(--fs-h), calc(560 * var(--u)))) / 2));
+}
 .fs-card {
   position: relative; transform-origin: 50% 0;
   display: grid; grid-template-columns: 1.02fr 1fr; gap: calc(40 * var(--u));
-  height: min(calc(640 * var(--u)), calc(100vh - calc(140 * var(--u)))); min-height: calc(560 * var(--u)); padding: calc(36 * var(--u));
+  height: var(--fs-h); min-height: calc(560 * var(--u)); padding: calc(36 * var(--u));
   border: 1px solid var(--hair-strong); border-radius: calc(14 * var(--u)); overflow: hidden;
   background: linear-gradient(160deg, #141414, #0a0a0a 60%);
   box-shadow: 0 -20px 60px rgb(0 0 0 / .6);

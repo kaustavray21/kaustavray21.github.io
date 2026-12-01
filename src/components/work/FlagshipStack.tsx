@@ -11,16 +11,23 @@ function Card({ p, i, total, progress }: { p: Flagship; i: number; total: number
   const reduced = useReducedMotion()
   const on = useInView(wrap, { amount: 0.35 }) || REC
   // Older cards shrink and dim as later ones slide over them.
+  // Card i settles at progress i/(n-1) (list is n×100vh, scroll range is (n-1)×100vh),
+  // so it stays fully bright while it is the front card and only dims as the next one covers it.
+  const n = Math.max(1, total - 1)
+  const at = i / n
+  const next = Math.min(1, (i + 1) / n)
   const target = 1 - (total - 1 - i) * 0.035
-  const scale = useTransform(progress, [i / total, 1], [1, reduced ? 1 : target])
-  const dim = useTransform(progress, [i / total, (i + 1) / total], [0, i === total - 1 ? 0 : 0.45])
+  const scale = useTransform(progress, [at, 1], [1, reduced || i === total - 1 ? 1 : target])
+  // Every card is centered; covered cards rise a little so their top edges peek above the front card.
+  const lift = useTransform(progress, [at, 1], [0, reduced ? 0 : -(total - 1 - i) * 14])
+  const dim = useTransform(progress, [at, next], [0, i === total - 1 ? 0 : 0.45])
   // Inner parallax from the shared stack progress: the visual moves against the card while it slides in.
-  const vy = useTransform(progress, [Math.max(0, (i - 1) / total), i / total], reduced || i === 0 ? [0, 0] : [70, 0])
+  const vy = useTransform(progress, [Math.max(0, (i - 1) / n), at], reduced || i === 0 ? [0, 0] : [70, 0])
   const Vis = VISUALS[p.visual]
 
   return (
-    <div ref={wrap} className="fs-slot" style={{ paddingTop: `calc(96 * var(--u) + ${i} * 14 * var(--u))` }}>
-      <motion.article className="fs-card" style={{ scale }} aria-labelledby={`fs-${p.id}`}>
+    <div ref={wrap} className="fs-slot">
+      <motion.article className="fs-card" style={{ scale, y: lift }} aria-labelledby={`fs-${p.id}`}>
         <motion.div className="fs-dim" style={{ opacity: dim }} aria-hidden />
         <div className="fs-info">
           <div className="fs-top">
